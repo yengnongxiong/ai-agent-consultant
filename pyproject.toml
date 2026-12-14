@@ -1,6 +1,6 @@
 [project]
 name = "ai-agent-consultant"
-version = "0.1.0"
+version = "0.2.0"
 description = "An AI agent consultant for strategy risk: it finds the riskiest assumptions in a strategy and designs a cheap test for each."
 readme = "README.md"
 license = "MIT"

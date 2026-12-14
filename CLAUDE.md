@@ -12,7 +12,7 @@ Guidance for Claude Code in this repository. Product context: [PRD.md](PRD.md). 
 
 ## Architecture
 
-Everything lives in `consultant.py`: `load` (text, Markdown or PDF) → `analyze_claude` or `analyze_gemini` (one structured-output call) → `triage` (quote verification, risk ranking) → `render` (escaped Markdown) or `render_html` (self-contained page, risk map SVG).
+Everything lives in `consultant.py`: `load` (text, Markdown or PDF) → `two_pass` (`analyze_claude` or `analyze_gemini` structured-output call, then a review call built by `review_request` from the first answer and the quotes that failed verification) → `triage` (quote verification, risk ranking) → `render` (escaped Markdown) or `render_html` (self-contained page, risk map SVG).
 
 ## Conventions
 
