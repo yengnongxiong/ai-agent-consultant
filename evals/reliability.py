@@ -1,8 +1,8 @@
 """Measure how reliably the agent finds what was planted in the example drafts.
 
 The example drafts were written around known bets and known contradictions. This runs the analysis
-several times, saves every raw model reply, scores each run against the planted answers, and
-publishes run 1 (not the best run) as the example brief.
+several times, saves every raw model reply (first pass and reviewed), scores both against the
+planted answers, and publishes run 1 (not the best run) as the example brief.
 
 Usage: uv run --extra gemini python -m evals.reliability --provider gemini --runs 5
 """
@@ -75,11 +75,19 @@ def score(analysis: ac.Analysis, drafts: dict[str, str]) -> dict:
     return {"bets": bets, "conflicts": found, "discarded": len(rejected), "top": top}
 
 
-def summarize(results: list[dict], model: str) -> str:
+def summarize(results: list[dict], firsts: list[dict], model: str) -> str:
+    """Report the reviewed answer per run, plus what the review pass added over the first pass."""
     n = len(results)
+
+    def total(rs: list[dict], key: str) -> int:
+        return sum(len(r[key]) for r in rs)
+
     lines = ["# Reliability on the example drafts", "",
              f"{n} runs with `{model}`, each scored against what the drafts were written to contain: "
              f"{len(BETS)} bets and {len(CONFLICTS)} contradictions. Run 1 is the published example.", "",
+             f"**The review pass:** bets found went from {total(firsts, 'bets')} (first pass) to "
+             f"{total(results, 'bets')} (reviewed) of {n * len(BETS)}; contradictions caught from "
+             f"{total(firsts, 'conflicts')} to {total(results, 'conflicts')} of {n * len(CONFLICTS)}.", "",
              "| Run | Bets found | Contradictions caught | Quotes discarded | #1 risk |",
              "|---|---|---|---|---|"]
     lines += [f"| {i} | {len(r['bets'])} of {len(BETS)} | {len(r['conflicts'])} of {len(CONFLICTS)} "
@@ -100,17 +108,19 @@ def main() -> None:
     model = ac.GEMINI_MODEL if args.provider == "gemini" else ac.CLAUDE_MODEL
     runs_dir = ROOT / "examples" / "runs"
     runs_dir.mkdir(exist_ok=True)
-    results = []
+    results, firsts = [], []
     for i in range(1, args.runs + 1):
         print(f"Run {i} of {args.runs} with {model}...", file=sys.stderr)
-        _, analysis = ac.run(args.provider, drafts)
+        first, analysis = ac.run(args.provider, drafts)
+        (runs_dir / f"{model}-run{i}-first-pass.json").write_text(first.model_dump_json(indent=2) + "\n")
         (runs_dir / f"{model}-run{i}.json").write_text(analysis.model_dump_json(indent=2) + "\n")
+        firsts.append(score(first, drafts))
         results.append(score(analysis, drafts))
         if i == 1:  # publish the first run, not the best one
             triaged = ac.triage(analysis, drafts)
             (ROOT / "examples" / "brief.md").write_text(ac.render(analysis, *triaged, model))
             (ROOT / "examples" / "brief.html").write_text(ac.render_html(analysis, *triaged, model))
-    report = summarize(results, model)
+    report = summarize(results, firsts, model)
     (ROOT / "evals" / "results.md").write_text(report)
     print(report)
 

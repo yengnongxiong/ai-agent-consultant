@@ -23,3 +23,13 @@ def test_score_credits_partial_quotes_in_either_order():
     assert result == {"bets": ["Accounts will pay $49 a month", "20 reps can be hired in Q1"],
                       "conflicts": ["Hiring plan vs. hiring freeze"], "discarded": 0,
                       "top": "Accounts will pay $49 a month"}
+
+
+def test_summary_reports_what_the_review_pass_added():
+    first = {"bets": ["Order history is clean"], "conflicts": [], "discarded": 1, "top": "Order history is clean"}
+    reviewed = {"bets": ["Order history is clean", "Margin rises to 26%"], "conflicts": ["IT build vs. ERP upgrade"],
+                "discarded": 0, "top": "Margin rises to 26%"}
+    report = rel.summarize([reviewed], [first], "test-model")
+    assert "bets found went from 1 (first pass) to 2 (reviewed) of 10" in report
+    assert "contradictions caught from 0 to 1 of 5" in report
+    assert "| 1 | 2 of 10 | 1 of 5 | 0 | Margin rises to 26% |" in report
