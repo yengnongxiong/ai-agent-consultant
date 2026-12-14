@@ -1,6 +1,6 @@
 # Growth strategy: first draft
 
-> Fictional company, written to demo Second Cut. Any resemblance to a real business is coincidental.
+> Fictional company, written to demo the AI agent consultant. Any resemblance to a real business is coincidental.
 
 **Company:** Corvane Industrial Supply, a regional distributor of fasteners, tools and jobsite
 supplies. 38 branches, $410M revenue, 22% gross margin, about 9,000 active contractor accounts.

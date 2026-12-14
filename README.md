@@ -141,7 +141,7 @@ Every choice below gave something up. The trade-off column says what.
 
 | Layer | Choice |
 |---|---|
-| Language | Python 3.11+, the whole agent in [one module](secondcut.py) |
+| Language | Python 3.11+, the whole agent in [one module](consultant.py) |
 | AI models | Claude Opus 5.5 by default (adaptive thinking, high effort, streaming, server-side refusal fallback), or Gemini 3.8 Flash |
 | Output contract | Pydantic models used as the JSON schema |
 | Inputs | Markdown, plain text and PDF (`pypdf`, parsed locally) |
@@ -162,14 +162,14 @@ cd ai-agent-consultant
 # Paste your key at the prompt. It is read without echoing and stays out of your shell history.
 read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
 
-uv run secondcut.py examples/growth-draft.md examples/workforce-draft.md > brief.md
+uv run consultant.py examples/growth-draft.md examples/workforce-draft.md > brief.md
 ```
 
 **Using Gemini instead?** Get a key from [Google AI Studio](https://aistudio.google.com/apikey), then:
 
 ```bash
 read -rs GEMINI_API_KEY && export GEMINI_API_KEY
-uv run --extra gemini secondcut.py --provider gemini examples/growth-draft.md examples/workforce-draft.md > brief.md
+uv run --extra gemini consultant.py --provider gemini examples/growth-draft.md examples/workforce-draft.md > brief.md
 ```
 
 `uv` installs the exact dependency versions from `uv.lock` on first run. Progress and token usage
@@ -178,7 +178,7 @@ print to the terminal, and the brief goes to `brief.md`. Use your own drafts by 
 Add `--html` to get the visual brief as a single web page instead of Markdown:
 
 ```bash
-uv run secondcut.py --html examples/growth-draft.md examples/workforce-draft.md > brief.html
+uv run consultant.py --html examples/growth-draft.md examples/workforce-draft.md > brief.html
 ```
 
 To reproduce the reliability numbers (five runs on your Gemini key):
@@ -220,7 +220,7 @@ uv run pytest
 ## Project layout
 
 ```text
-secondcut.py   The agent: prompt, output schema, quote checks, scoring, Markdown and HTML briefs
+consultant.py   The agent: prompt, output schema, quote checks, scoring, Markdown and HTML briefs
 template.html  Layout and styles for the web brief
 tests/         Offline tests with fake clients: no API key, no network, no cost
 evals/         Reliability harness scored against the example drafts' answer key, plus results
@@ -230,7 +230,7 @@ PRD.md         Product requirements: problem, users, goals, success metrics, ris
 ```
 
 The agent's instructions to the model are plain English: see `SYSTEM` near the top of
-[`secondcut.py`](secondcut.py). Changing how the agent thinks means editing a paragraph, not code.
+[`consultant.py`](consultant.py). Changing how the agent thinks means editing a paragraph, not code.
 
 ## About
 

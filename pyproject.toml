@@ -1,7 +1,7 @@
 [project]
-name = "secondcut"
+name = "ai-agent-consultant"
 version = "0.1.0"
-description = "Stress-test a strategy draft: find its riskiest assumptions and design a cheap test for each."
+description = "An AI agent consultant for strategy risk: it finds the riskiest assumptions in a strategy and designs a cheap test for each."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"

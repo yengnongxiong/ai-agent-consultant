@@ -1,4 +1,4 @@
-"""Measure how reliably Second Cut finds what was planted in the example drafts.
+"""Measure how reliably the agent finds what was planted in the example drafts.
 
 The example drafts were written around known bets and known contradictions. This runs the analysis
 several times, saves every raw model reply, scores each run against the planted answers, and
@@ -11,7 +11,7 @@ import argparse
 import sys
 from pathlib import Path
 
-import secondcut as sc
+import consultant as ac
 
 ROOT = Path(__file__).resolve().parent.parent
 GROWTH, WORKFORCE = "growth-draft.md", "workforce-draft.md"
@@ -60,12 +60,12 @@ CONFLICTS = {
 
 def overlaps(quote: str, passages: list[str], window: int = 20) -> bool:
     """True if the quote shares a 20-character stretch (ignoring case and spacing) with any passage."""
-    q = sc._norm(quote)
-    return any(q[i:i + window] in sc._norm(p) for p in passages for i in range(max(1, len(q) - window + 1)))
+    q = ac._norm(quote)
+    return any(q[i:i + window] in ac._norm(p) for p in passages for i in range(max(1, len(q) - window + 1)))
 
 
-def score(analysis: sc.Analysis, drafts: dict[str, str]) -> dict:
-    kept, conflicts, rejected = sc.triage(analysis, drafts)
+def score(analysis: ac.Analysis, drafts: dict[str, str]) -> dict:
+    kept, conflicts, rejected = ac.triage(analysis, drafts)
     bets = [name for name, passages in BETS.items() if any(overlaps(a.quote, passages) for a in kept)]
     found = [name for name, (growth, workforce) in CONFLICTS.items() if any(
         overlaps(c.quote_a, growth) and overlaps(c.quote_b, workforce)
@@ -96,21 +96,21 @@ def main() -> None:
     parser.add_argument("--provider", choices=["claude", "gemini"], default="claude")
     parser.add_argument("--runs", type=int, default=5)
     args = parser.parse_args()
-    drafts = sc.load([ROOT / "examples" / GROWTH, ROOT / "examples" / WORKFORCE])
-    model = sc.GEMINI_MODEL if args.provider == "gemini" else sc.CLAUDE_MODEL
+    drafts = ac.load([ROOT / "examples" / GROWTH, ROOT / "examples" / WORKFORCE])
+    model = ac.GEMINI_MODEL if args.provider == "gemini" else ac.CLAUDE_MODEL
     runs_dir = ROOT / "examples" / "runs"
     runs_dir.mkdir(exist_ok=True)
     results = []
     for i in range(1, args.runs + 1):
         print(f"Run {i} of {args.runs} with {model}...", file=sys.stderr)
-        analysis = sc.run(args.provider, drafts)
+        analysis = ac.run(args.provider, drafts)
         (runs_dir / f"{model}-run{i}.json").write_text(analysis.model_dump_json(indent=2) + "\n")
         results.append(score(analysis, drafts))
         if i == 1:  # publish the first run, not the best one
-            triaged = sc.triage(analysis, drafts)
-            (ROOT / "examples" / "brief.md").write_text(sc.render(analysis, *triaged, model))
+            triaged = ac.triage(analysis, drafts)
+            (ROOT / "examples" / "brief.md").write_text(ac.render(analysis, *triaged, model))
             (ROOT / "docs").mkdir(exist_ok=True)
-            (ROOT / "docs" / "index.html").write_text(sc.render_html(analysis, *triaged, model))
+            (ROOT / "docs" / "index.html").write_text(ac.render_html(analysis, *triaged, model))
     report = summarize(results, model)
     (ROOT / "evals" / "results.md").write_text(report)
     print(report)

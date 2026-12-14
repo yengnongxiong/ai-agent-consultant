@@ -1,6 +1,6 @@
 # Workforce readiness: first draft
 
-> Fictional company, written to demo Second Cut. Any resemblance to a real business is coincidental.
+> Fictional company, written to demo the AI agent consultant. Any resemblance to a real business is coincidental.
 
 **Company:** Corvane Industrial Supply. 1,150 employees across 38 branches, a central
 inside-sales team of 35, and a four-person IT department.

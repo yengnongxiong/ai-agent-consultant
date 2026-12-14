@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import secondcut as sc
+import consultant as ac
 
 DRAFTS = {
     "growth.md": "We will **add 20 sales reps** in Q1.\nCustomers say they’d pay more for bundles.",
@@ -13,8 +13,8 @@ DRAFTS = {
 
 
 def assumption(quote, claim="c", source="growth.md", impact=3, evidence=3):
-    test = sc.Test(method="m", metric="x", go_if="g", kill_if="k", days=14)
-    return sc.Assumption(claim=claim, source=source, quote=quote, lens="viability",
+    test = ac.Test(method="m", metric="x", go_if="g", kill_if="k", days=14)
+    return ac.Assumption(claim=claim, source=source, quote=quote, lens="viability",
                          impact=impact, evidence=evidence, test=test)
 
 
@@ -31,28 +31,28 @@ class FakeClient:
 
 
 def test_grounded_tolerates_case_whitespace_and_smart_quotes():
-    assert sc.grounded("growth.md", "customers say they'd   PAY more", DRAFTS)
-    assert sc.grounded("report.pdf", "five of our branches already sell online", DRAFTS)
+    assert ac.grounded("growth.md", "customers say they'd   PAY more", DRAFTS)
+    assert ac.grounded("report.pdf", "five of our branches already sell online", DRAFTS)
 
 
 def test_grounded_rejects_invented_misattributed_and_trivial_quotes():
-    assert not sc.grounded("growth.md", "customers will pay double", DRAFTS)
-    assert not sc.grounded("report.pdf", "five of our branches already sell offline", DRAFTS)
-    assert not sc.grounded("people.md", "add 20 sales reps", DRAFTS)
-    assert not sc.grounded("growth.md", "We", DRAFTS)
-    assert not sc.grounded("missing.md", "add 20 sales reps", DRAFTS)
+    assert not ac.grounded("growth.md", "customers will pay double", DRAFTS)
+    assert not ac.grounded("report.pdf", "five of our branches already sell offline", DRAFTS)
+    assert not ac.grounded("people.md", "add 20 sales reps", DRAFTS)
+    assert not ac.grounded("growth.md", "We", DRAFTS)
+    assert not ac.grounded("missing.md", "add 20 sales reps", DRAFTS)
 
 
 def test_triage_ranks_by_risk_and_discards_untraceable_findings():
     reps = assumption("add 20 sales reps", claim="reps", impact=5, evidence=1)  # risk 25
     bundles = assumption("pay more for bundles", claim="bundles", impact=2, evidence=4)  # risk 4
     invented = assumption("demand will triple overnight", claim="invented")
-    real = sc.Conflict(tension="hire vs freeze", source_a="growth.md", quote_a="add 20 sales reps",
+    real = ac.Conflict(tension="hire vs freeze", source_a="growth.md", quote_a="add 20 sales reps",
                        source_b="people.md", quote_b="a hiring freeze holds")
     fake = real.model_copy(update={"tension": "fake", "quote_b": "layoffs start in May"})
-    analysis = sc.Analysis(thesis="t", assumptions=[bundles, invented, reps], conflicts=[real, fake])
+    analysis = ac.Analysis(thesis="t", assumptions=[bundles, invented, reps], conflicts=[real, fake])
 
-    kept, conflicts, rejected = sc.triage(analysis, DRAFTS)
+    kept, conflicts, rejected = ac.triage(analysis, DRAFTS)
 
     assert [a.claim for a in kept] == ["reps", "bundles"]
     assert conflicts == [real]
@@ -61,33 +61,33 @@ def test_triage_ranks_by_risk_and_discards_untraceable_findings():
 
 def test_render_escapes_model_text_so_it_cannot_inject_links_or_html():
     a = assumption("add 20 sales reps", claim="[click](https://example.com) <img> a|b, or visit www.example.com")
-    md = sc.render(sc.Analysis(thesis="t", assumptions=[a], conflicts=[]), [a], [], [], "test-model")
+    md = ac.render(ac.Analysis(thesis="t", assumptions=[a], conflicts=[]), [a], [], [], "test-model")
     assert r"\[click\]" in md and r"\<img\>" in md and r"a\|b" in md
     assert r"https\://example.com" in md and r"www\.example.com" in md  # GitHub won't autolink these
     assert "0 of 1 load-bearing assumptions are high-risk" in md  # risk 9 is below the bar
 
 
 def test_claude_sends_tagged_drafts_and_returns_parsed_output():
-    parsed = sc.Analysis(thesis="t", assumptions=[], conflicts=[])
+    parsed = ac.Analysis(thesis="t", assumptions=[], conflicts=[])
     usage = SimpleNamespace(input_tokens=1, output_tokens=1)
     client = FakeClient(SimpleNamespace(stop_reason="end_turn", parsed_output=parsed, usage=usage))
-    assert sc.analyze_claude(DRAFTS, client) is parsed
+    assert ac.analyze_claude(DRAFTS, client) is parsed
     content = client.kwargs["messages"][0]["content"]
-    assert '<draft name="people.md">' in content and client.kwargs["output_format"] is sc.Analysis
+    assert '<draft name="people.md">' in content and client.kwargs["output_format"] is ac.Analysis
 
 
 @pytest.mark.parametrize("stop_reason", ["refusal", "max_tokens"])
 def test_claude_fails_loudly_when_the_model_stops_early(stop_reason):
     client = FakeClient(SimpleNamespace(stop_reason=stop_reason, parsed_output=None))
     with pytest.raises(RuntimeError, match=stop_reason):
-        sc.analyze_claude(DRAFTS, client)
+        ac.analyze_claude(DRAFTS, client)
 
 
 def test_load_rejects_empty_duplicate_and_oversized_input(tmp_path):
     empty = tmp_path / "empty.md"
     empty.write_text("  \n")
     big = tmp_path / "big.md"
-    big.write_text("x" * (sc.MAX_INPUT_CHARS + 1))
+    big.write_text("x" * (ac.MAX_INPUT_CHARS + 1))
     small = tmp_path / "a.md"
     small.write_text("ok")
     (tmp_path / "sub").mkdir()
@@ -95,11 +95,11 @@ def test_load_rejects_empty_duplicate_and_oversized_input(tmp_path):
     twin.write_text("ok")
     for paths in ([empty], [big], [small, twin]):
         with pytest.raises(SystemExit):
-            sc.load(paths)
+            ac.load(paths)
 
 
 def test_gemini_returns_parsed_output_and_rejects_invalid_replies():
-    parsed = sc.Analysis(thesis="t", assumptions=[], conflicts=[])
+    parsed = ac.Analysis(thesis="t", assumptions=[], conflicts=[])
     usage = SimpleNamespace(prompt_token_count=1, candidates_token_count=1, thoughts_token_count=None)
     calls = []
 
@@ -109,10 +109,10 @@ def test_gemini_returns_parsed_output_and_rejects_invalid_replies():
             return SimpleNamespace(parsed=reply, candidates=[SimpleNamespace(finish_reason="STOP")], usage_metadata=usage)
         return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
 
-    assert sc.analyze_gemini(DRAFTS, client(parsed)) is parsed
-    assert calls[0]["config"]["response_schema"] is sc.Analysis and '<draft name="growth.md">' in calls[0]["contents"]
+    assert ac.analyze_gemini(DRAFTS, client(parsed)) is parsed
+    assert calls[0]["config"]["response_schema"] is ac.Analysis and '<draft name="growth.md">' in calls[0]["contents"]
     with pytest.raises(RuntimeError, match="STOP"):
-        sc.analyze_gemini(DRAFTS, client(None))
+        ac.analyze_gemini(DRAFTS, client(None))
 
 
 def make_pdf(text):
@@ -139,23 +139,23 @@ def make_pdf(text):
 def test_load_reads_pdf_text_and_rejects_broken_or_oversized_pdfs(tmp_path, monkeypatch):
     good = tmp_path / "report.pdf"
     good.write_bytes(make_pdf("We will add 20 sales reps in Q1."))
-    assert sc.load([good]) == {"report.pdf": "We will add 20 sales reps in Q1."}
+    assert ac.load([good]) == {"report.pdf": "We will add 20 sales reps in Q1."}
 
     broken = tmp_path / "broken.pdf"
     broken.write_bytes(b"%PDF-1.4 not really a pdf")
     with pytest.raises(SystemExit, match="cannot read"):
-        sc.load([broken])
+        ac.load([broken])
 
-    monkeypatch.setattr(sc, "MAX_PDF_BYTES", 10)
+    monkeypatch.setattr(ac, "MAX_PDF_BYTES", 10)
     with pytest.raises(SystemExit, match="larger than"):
-        sc.load([good])
+        ac.load([good])
 
 
 def test_html_brief_is_self_contained_escaped_and_plots_every_assumption():
     risky = assumption("add 20 sales reps", claim="<script>alert(1)</script>", impact=5, evidence=1)
     safe = assumption("pay more for bundles", claim="bundles", impact=2, evidence=4)
-    analysis = sc.Analysis(thesis='Grow "fast" & <b>loud</b>', assumptions=[risky, safe], conflicts=[])
-    page = sc.render_html(analysis, *sc.triage(analysis, DRAFTS), "test-model")
+    analysis = ac.Analysis(thesis='Grow "fast" & <b>loud</b>', assumptions=[risky, safe], conflicts=[])
+    page = ac.render_html(analysis, *ac.triage(analysis, DRAFTS), "test-model")
 
     assert "<script" not in page and "&lt;script&gt;" in page and "&lt;b&gt;loud&lt;/b&gt;" in page
     assert "default-src 'none'" in page  # the browser itself refuses scripts and remote files
@@ -166,11 +166,11 @@ def test_html_brief_is_self_contained_escaped_and_plots_every_assumption():
 def test_cli_writes_markdown_or_html_from_one_run(tmp_path, monkeypatch, capsys):
     draft = tmp_path / "growth.md"
     draft.write_text(DRAFTS["growth.md"])
-    analysis = sc.Analysis(thesis="t", assumptions=[assumption("add 20 sales reps", claim="reps")], conflicts=[])
-    monkeypatch.setattr(sc, "run", lambda provider, drafts: analysis)
+    analysis = ac.Analysis(thesis="t", assumptions=[assumption("add 20 sales reps", claim="reps")], conflicts=[])
+    monkeypatch.setattr(ac, "run", lambda provider, drafts: analysis)
 
-    sc.main([str(draft)])
+    ac.main([str(draft)])
     assert "| 1 | **9** | reps | viability |" in capsys.readouterr().out
-    sc.main([str(draft), "--html", "--provider", "gemini"])
+    ac.main([str(draft), "--html", "--provider", "gemini"])
     page = capsys.readouterr().out
     assert page.startswith("<!doctype html>") and "gemini-3.8-flash" in page
