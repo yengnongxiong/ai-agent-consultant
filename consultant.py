@@ -239,9 +239,9 @@ def review_request(drafts: dict[str, str], first: Analysis) -> str:
     """The second message: the drafts, the first answer, and every quote the code could not find."""
     quotes = [(a.source, a.quote) for a in first.assumptions]
     quotes += [pair for c in first.conflicts for pair in ((c.source_a, c.quote_a), (c.source_b, c.quote_b))]
-    failed = "\n".join(f'- "{q}" ({s})' for s, q in quotes if not grounded(s, q, drafts)) or "(none)"
+    failed = "\n".join(f'- "{q}" ({s})' for s, q in quotes if not grounded(s, q, drafts))
     return (f"{_tagged(drafts)}\n\n<first_pass>\n{first.model_dump_json(indent=1)}\n</first_pass>\n\n"
-            f"<failed_quotes>\n{failed}\n</failed_quotes>\n\n{REVIEW}")
+            f"<failed_quotes>\n{failed or '(none: every quote was found)'}\n</failed_quotes>\n\n{REVIEW}")
 
 
 def two_pass(ask, drafts: dict[str, str]) -> tuple[Analysis, Analysis]:
