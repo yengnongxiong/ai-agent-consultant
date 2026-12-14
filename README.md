@@ -5,14 +5,10 @@
 [![tests](https://github.com/yengnongxiong/ai-agent-consultant/actions/workflows/tests.yml/badge.svg)](https://github.com/yengnongxiong/ai-agent-consultant/actions/workflows/tests.yml)
 ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-<a href="https://yengnongxiong.github.io/ai-agent-consultant/">
-  <picture>
+<picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.png">
     <img alt="Second Cut decision brief: 7 of 7 load-bearing assumptions are high-risk, shown on a risk map that plots each assumption by impact and evidence" src="docs/media/hero-light.png" width="600">
-  </picture>
-</a>
-
-**[Open the live example brief](https://yengnongxiong.github.io/ai-agent-consultant/)**: nothing to install, nothing to sign up for.
+</picture>
 
 AI agents can now draft a business strategy in minutes. That draft is a useful first cut, and it
 is also a stack of untested bets. Second Cut reads one or more drafts and does three things:
@@ -44,7 +40,7 @@ invented regional distributor:
 - [`workforce-draft.md`](examples/workforce-draft.md): a readiness review of the same company's people, data and constraints.
 
 Each draft sounds reasonable on its own. Read together, they make 10 bets and contradict each other in
-5 places. Second Cut turned them into **[this brief](https://yengnongxiong.github.io/ai-agent-consultant/)** (also in [Markdown](examples/brief.md)).
+5 places. Second Cut turned them into **[this brief](examples/brief.md)** (also as a [web page](examples/brief.html) to download and open).
 Its top three bets:
 
 | # | Risk | Assumption | Lens | Impact | Evidence |
@@ -148,7 +144,7 @@ Every choice below gave something up. The trade-off column says what.
 | Outputs | Markdown brief, or a self-contained HTML page with an inline SVG risk map |
 | Quality | Offline `pytest` suite with fake AI clients (runs in about a second), plus the [reliability harness](evals/reliability.py) |
 | Packaging | `uv` with a hash-locked `uv.lock`; Google's SDK is an optional extra |
-| CI and hosting | GitHub Actions on every push; GitHub Pages serves the [live example](https://yengnongxiong.github.io/ai-agent-consultant/) |
+| CI | GitHub Actions runs the offline tests on every push |
 
 ## Run it yourself
 
@@ -225,7 +221,7 @@ template.html  Layout and styles for the web brief
 tests/         Offline tests with fake clients: no API key, no network, no cost
 evals/         Reliability harness scored against the example drafts' answer key, plus results
 examples/      Fictional input drafts, the published brief, and every raw model reply
-docs/          The live example brief served by GitHub Pages, plus README images
+docs/media/    README images
 PRD.md         Product requirements: problem, users, goals, success metrics, risks
 ```
 

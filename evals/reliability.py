@@ -109,8 +109,7 @@ def main() -> None:
         if i == 1:  # publish the first run, not the best one
             triaged = ac.triage(analysis, drafts)
             (ROOT / "examples" / "brief.md").write_text(ac.render(analysis, *triaged, model))
-            (ROOT / "docs").mkdir(exist_ok=True)
-            (ROOT / "docs" / "index.html").write_text(ac.render_html(analysis, *triaged, model))
+            (ROOT / "examples" / "brief.html").write_text(ac.render_html(analysis, *triaged, model))
     report = summarize(results, model)
     (ROOT / "evals" / "results.md").write_text(report)
     print(report)

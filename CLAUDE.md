@@ -8,7 +8,7 @@ Guidance for Claude Code in this repository. Product context: [PRD.md](PRD.md). 
 - `uv run consultant.py DRAFT [DRAFT ...] > brief.md`: real run; needs `ANTHROPIC_API_KEY`
 - `uv run --extra gemini consultant.py --provider gemini DRAFT ...`: same on Gemini; needs `GEMINI_API_KEY`
 - add `--html` for the web brief (layout in `template.html`)
-- `uv run --extra gemini python -m evals.reliability --provider gemini --runs 5`: score repeated runs against the planted answer key; rewrites `examples/brief.md`, `docs/index.html` and `evals/results.md`
+- `uv run --extra gemini python -m evals.reliability --provider gemini --runs 5`: score repeated runs against the planted answer key; rewrites `examples/brief.md`, `examples/brief.html` and `evals/results.md`
 
 ## Architecture
 
