@@ -71,16 +71,37 @@ def test_claude_sends_tagged_drafts_and_returns_parsed_output():
     parsed = ac.Analysis(thesis="t", assumptions=[], conflicts=[])
     usage = SimpleNamespace(input_tokens=1, output_tokens=1)
     client = FakeClient(SimpleNamespace(stop_reason="end_turn", parsed_output=parsed, usage=usage))
-    assert ac.analyze_claude(DRAFTS, client) is parsed
+    assert ac.analyze_claude(ac._tagged(DRAFTS), client) is parsed
     content = client.kwargs["messages"][0]["content"]
     assert '<draft name="people.md">' in content and client.kwargs["output_format"] is ac.Analysis
+
+
+def test_review_pass_sees_the_first_answer_and_only_the_quotes_that_failed():
+    real = assumption("add 20 sales reps", claim="reps")
+    invented = assumption("demand will triple overnight", claim="invented")
+    clash = ac.Conflict(tension="t", source_a="growth.md", quote_a="add 20 sales reps",
+                        source_b="people.md", quote_b="layoffs start in May")
+    first = ac.Analysis(thesis="first", assumptions=[real, invented], conflicts=[clash])
+    reviewed = ac.Analysis(thesis="reviewed", assumptions=[real], conflicts=[])
+    asked = []
+
+    def ask(content):
+        asked.append(content)
+        return [first, reviewed][len(asked) - 1]
+
+    assert ac.two_pass(ask, DRAFTS) == (first, reviewed)
+    assert '<draft name="people.md">' in asked[0] and "<first_pass>" not in asked[0]
+    assert '<draft name="people.md">' in asked[1] and '"thesis":"first"' in asked[1].replace(" ", "")
+    failed = asked[1].split("<failed_quotes>")[1].split("</failed_quotes>")[0]
+    assert '"demand will triple overnight" (growth.md)' in failed and '"layoffs start in May" (people.md)' in failed
+    assert "add 20 sales reps" not in failed
 
 
 @pytest.mark.parametrize("stop_reason", ["refusal", "max_tokens"])
 def test_claude_fails_loudly_when_the_model_stops_early(stop_reason):
     client = FakeClient(SimpleNamespace(stop_reason=stop_reason, parsed_output=None))
     with pytest.raises(RuntimeError, match=stop_reason):
-        ac.analyze_claude(DRAFTS, client)
+        ac.analyze_claude(ac._tagged(DRAFTS), client)
 
 
 def test_load_rejects_empty_duplicate_and_oversized_input(tmp_path):
@@ -109,10 +130,10 @@ def test_gemini_returns_parsed_output_and_rejects_invalid_replies():
             return SimpleNamespace(parsed=reply, candidates=[SimpleNamespace(finish_reason="STOP")], usage_metadata=usage)
         return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
 
-    assert ac.analyze_gemini(DRAFTS, client(parsed)) is parsed
+    assert ac.analyze_gemini(ac._tagged(DRAFTS), client(parsed)) is parsed
     assert calls[0]["config"]["response_schema"] is ac.Analysis and '<draft name="growth.md">' in calls[0]["contents"]
     with pytest.raises(RuntimeError, match="STOP"):
-        ac.analyze_gemini(DRAFTS, client(None))
+        ac.analyze_gemini(ac._tagged(DRAFTS), client(None))
 
 
 def make_pdf(text):
@@ -167,7 +188,7 @@ def test_cli_writes_markdown_or_html_from_one_run(tmp_path, monkeypatch, capsys)
     draft = tmp_path / "growth.md"
     draft.write_text(DRAFTS["growth.md"])
     analysis = ac.Analysis(thesis="t", assumptions=[assumption("add 20 sales reps", claim="reps")], conflicts=[])
-    monkeypatch.setattr(ac, "run", lambda provider, drafts: analysis)
+    monkeypatch.setattr(ac, "run", lambda provider, drafts: (analysis, analysis))
 
     ac.main([str(draft)])
     assert "| 1 | **9** | reps | viability |" in capsys.readouterr().out

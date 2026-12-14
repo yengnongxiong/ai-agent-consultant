@@ -103,7 +103,7 @@ def main() -> None:
     results = []
     for i in range(1, args.runs + 1):
         print(f"Run {i} of {args.runs} with {model}...", file=sys.stderr)
-        analysis = ac.run(args.provider, drafts)
+        _, analysis = ac.run(args.provider, drafts)
         (runs_dir / f"{model}-run{i}.json").write_text(analysis.model_dump_json(indent=2) + "\n")
         results.append(score(analysis, drafts))
         if i == 1:  # publish the first run, not the best one
