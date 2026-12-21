@@ -1,7 +1,7 @@
 ---
 name: make-case
 description: Generate a new eval case for the strategy-risk consultant. Writes a realistic fictional plan with supporting documents, plants bets, conflicts and number errors with a hidden answer key, then has an independent verifier check it. Use to grow or diversify the eval dataset.
-argument-hint: "<easy | medium | hard> [kind of plan, e.g. pricing change, market entry, acquisition, vendor choice]"
+argument-hint: "<easy | medium | hard | expert> [kind of plan, e.g. pricing change, market entry, acquisition, vendor choice]"
 ---
 
 # Make-case: the synthetic data pipeline
@@ -25,6 +25,10 @@ it teaches (hidden bets, cross-document conflicts, wrong numbers, weak evidence,
 | Easy | 3 | One document; each item findable by careful reading |
 | Medium | 4–5 | Two or three documents; at least one item needs facts from two of them; one trap |
 | Hard | 5–7 | Three or more documents; items that depend on each other; at least one calculation; a distractor; two traps |
+| Expert | 8–10 | A board pack: six or more documents of realistic length (100–250 lines each: minutes, contracts, tables, appendices); most items need facts from two documents; several calculations; three distractors; two or three traps |
+
+**Raise the bar when the plain model catches up.** If plain Claude Code scores 95 or more on a
+case, that case no longer measures what the agent adds. Write the next one a tier harder.
 
 - **Split:** `train` by default. Make every fourth case `test`, so the held-out set keeps up.
 - **Setting:** fictional, always. Invent company, product and people names, and say in each input
