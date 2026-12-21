@@ -1,20 +1,19 @@
 {
   "name": "consultant",
   "version": "1.0.0",
-  "description": "A general problem-solving agent made of folders and Markdown. An orchestrator frames the problem, fans it out to parallel subagents, checks every claim, attacks its own answer, and learns from each run. Strategy, coding, research and decisions.",
+  "description": "An AI strategy-risk consultant for Claude Code and Codex, built from folders and Markdown. Stress-tests a plan before money is committed: the verdict, the bets it rests on ranked by risk, conflicts between documents, corrected numbers, and a go/kill test for each risky bet.",
   "author": {
     "name": "Yengnong Xiong"
   },
   "repository": "https://github.com/yengnongxiong/ai-agent-consultant",
   "license": "MIT",
   "keywords": [
-    "agent",
-    "orchestrator",
-    "subagents",
-    "problem-solving",
     "strategy",
-    "coding",
-    "research",
+    "risk",
+    "due-diligence",
+    "consulting",
+    "agent",
+    "subagents",
     "evals"
   ]
 }
