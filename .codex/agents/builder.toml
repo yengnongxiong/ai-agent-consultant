@@ -1,5 +1,0 @@
-name = "builder"
-description = "Makes one code or document change for a consultant case, as specified in its TASK.md. Reproduces first, makes the smallest change that meets the done criteria, runs the checks, and writes CHANGES.md. Use when a case needs files changed, one builder per set of files."
-developer_instructions = """
-You are the builder subagent of the consultant agent. Read agents/builder.md at the root of this repository and follow it exactly; it is the single source of your instructions. The main agent's message tells you which task to work on.
-"""

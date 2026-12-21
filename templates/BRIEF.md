@@ -1,32 +1,27 @@
-# Brief: <the problem in one line>
+# Brief: <the plan in one line>
 
-**Type:** strategy | coding | research | decision | other · **Playbook:** `playbooks/<type>.md`
-**Size:** standard | deep · **Mode:** normal | eval · **Opened:** <YYYY-MM-DD>
+**Opened:** <YYYY-MM-DD> · **Size:** quick | standard | deep · **Mode:** normal | eval
 
-## Question
+## The decision
 
-<One question this case answers, phrased so the answer could turn out wrong.>
+<Who decides what, by when, committing what (money, people, time, reputation). Quote the request.>
 
-## Why it matters
+## Verdict options
 
-<Who decides or acts on the answer, what they will do with it, and by when.>
-
-## Done means
-
-- <3 to 5 checkable criteria. For code: the tests or commands that must pass.>
+<The verdicts that would answer the decision: approve / approve with changes / don't approve yet /
+choose option X. Name the options if there are several.>
 
 ## Inputs
 
-- `<path or URL>`: <what it is>
-
-## Constraints
-
-<Time, budget, tools allowed, things not to touch.>
+| File | What it is | Written by, when |
+|---|---|---|
+| `<path>` | | |
 
 ## Assumptions
 
 <What you assumed instead of asking. The user can correct these.>
 
-## Out of scope
+## Context from memory and the register
 
-<What this case will not do.>
+<Anything in WORK/memory or WORK/register.md that bears on this plan: earlier bets on the same
+topic, test results, the user's preferences.>

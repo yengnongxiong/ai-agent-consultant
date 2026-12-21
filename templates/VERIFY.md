@@ -6,8 +6,8 @@
 
 **Results:** <n> verified · <n> unsupported · <n> wrong · <n> unverifiable
 
-## Commands run
+## Recomputed numbers
 
 ```text
-<for code and numbers: each command and its output, trimmed>
+<each calculation, and the command if you ran one>
 ```

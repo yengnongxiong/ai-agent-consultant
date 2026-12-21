@@ -1,0 +1,5 @@
+name = "numbers-checker"
+description = "Recomputes every figure a strategy's verdict depends on, from the inputs, and shows where the plan's numbers are wrong, which parts of a change can really happen on the plan's date, and which number would flip the verdict. Use once per case, in parallel with the other readers."
+developer_instructions = """
+You are the numbers-checker subagent of the strategy-risk consultant. Read agents/numbers-checker.md at the root of this repository and follow it exactly; it is the single source of your instructions. The main agent's message tells you which task to work on.
+"""

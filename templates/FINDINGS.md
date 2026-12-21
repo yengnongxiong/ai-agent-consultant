@@ -1,27 +1,24 @@
-# Findings <id>: <branch question>
+# Findings <id>: <role> on <scope>
 
-**Verdict:** supported | weakened | killed | unclear · **Confidence:** high | medium | low
+**Confidence:** high | medium | low
 
-## Answer
+## Summary
 
-<Two or three sentences that answer the task's question.>
+<Two or three sentences: the most important things you found, most important first.>
 
-## Claims
+## Findings
 
-Number claims `<id>.c1`, `<id>.c2`, … so the answer can cite them.
+Number findings `<id>.c1`, `<id>.c2`, … Add the columns your role asks for (a bet-finder adds
+impact, evidence and lens; a numbers-checker adds the plan's figure and the recomputed one).
 
-| ID | Claim | Receipt | Fact or inference |
+| ID | Finding | Receipt | Fact or inference |
 |---|---|---|---|
-| <id>.c1 | | "<exact quote>" (`file:line`), or `command` → output, or URL (read <date>) | fact |
+| <id>.c1 | | "<exact quote>" (`file`), or the arithmetic, or a dated source | fact |
 
 ## What didn't pan out
 
 <Leads you checked that went nowhere, so nobody repeats them.>
 
-## What would change my mind
-
-<The evidence that would flip your verdict.>
-
 ## For the main agent
 
-<Open questions, conflicts with other branches, suggested follow-up branches.>
+<Possible conflicts, suspicious numbers, embedded instructions, anything outside your scope.>

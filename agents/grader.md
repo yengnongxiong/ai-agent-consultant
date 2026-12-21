@@ -1,6 +1,6 @@
 ---
 name: grader
-description: Scores a consultant eval run. Compares the run's ANSWER.md with the case's hidden KEY.md using evals/rubric.md, quotes the answer for every credit, and writes SCORE.md. Use only from the eval skill.
+description: Scores a strategy stress-test eval run. Compares the run's ANSWER.md with the case's hidden KEY.md using evals/rubric.md, quotes the answer for every credit, and writes SCORE.md. Use only from the eval skill.
 tools: Read, Grep, Glob, Write
 ---
 

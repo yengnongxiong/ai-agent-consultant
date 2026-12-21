@@ -1,30 +1,41 @@
-# <The answer as a one-sentence headline>
+# <Verdict, in one sentence: approve / approve with changes / don't approve yet / choose X, and the one reason>
 
 **Status:** draft | final · **Confidence:** high | medium | low · **Case:** `<slug>`
 
 ## The answer
 
-<Three to five sentences: what to do or what is true, and the main reason why. A busy reader can stop here.>
+<Three to five sentences a decision maker can stop after: the verdict, the deal-breakers or bets
+that decide it, the corrected numbers that matter, and what to do first.>
 
-## Why
+## Deal-breakers and conflicts
 
-1. <Supporting point.> [<id>.c1, <id>.c3]
-2. <Supporting point.> [<id>.c2]
-3. <Supporting point.> [<id>.c4]
-
-## What could make this wrong
-
-| Risk | Why it might be true | Cheapest test | Pass / fail line |
+| Conflict | Side A (quote, file) | Side B (quote, file) | What it breaks |
 |---|---|---|---|
 
-## Next steps
+## The bets, ranked
 
-- <Owner: action, by when.>
+| # | Risk | Bet | Lens | Impact | Evidence | Rests on | Claims |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | /5 | /5 | "<quote>" (`file`) | [b1.c2] |
+
+Risk = impact × (6 − evidence).
+
+## Numbers that change
+
+| Figure | Plan says | Actually | Arithmetic |
+|---|---|---|---|
+
+## Tests, cheapest first
+
+| Bet | Method | Metric | Go | Kill | Days | Cost |
+|---|---|---|---|---|---|---|
+
+Thresholds are starting points: set your own before the results come in.
+
+## First step
+
+<Who does what, by when.>
 
 ## Changes after review
 
 <What the red team and the verifier changed, and which of their points you rejected and why.>
-
-## Receipts
-
-Claim IDs point to `workers/<id>-<slug>/FINDINGS.md`. Claims the verifier could not confirm were removed or are marked *(unverified)*.

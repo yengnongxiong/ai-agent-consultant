@@ -1,25 +1,26 @@
 # Plan
 
-## Leading hypothesis
+## Provisional verdict
 
-<Your best answer now, before investigating, in one or two sentences. The work below tries to kill it.>
+<Your best guess at the verdict now, before the readers report, and the one bet you suspect
+decides it. The readers try to break it.>
 
-## Issue tree
+## Readers
 
-Branches must cover the question together (nothing important falls outside them) and must not
-overlap (no two workers answer the same thing).
+| ID | Role | Scope | Status |
+|---|---|---|---|
+| b1 | bet-finder | `<document 1>` | queued |
+| b2 | bet-finder | `<document 2>` | queued |
+| c1 | cross-checker | all inputs | queued |
+| c2 | numbers-checker | all inputs | queued |
+| c3 | evidence-auditor | all inputs | queued |
 
-| ID | Branch question | Hypothesis | Kill evidence: what would prove it wrong | Role | Depends on | Status |
-|---|---|---|---|---|---|---|
-| b1 | | | | investigator | none | queued |
-| b2 | | | | investigator | none | queued |
+Status values: queued, running, done, failed.
 
-Status values: queued, running, supported, weakened, killed, unclear.
+## Log
 
-## Wave log
-
-- **Wave 1:** <spawned which branches in parallel; what came back; what you decided next>
+- **Wave 1:** <spawned; what came back; what you decided>
 
 ## Budget
 
-<Standard: up to 5 workers per wave, 2 waves. Deep: up to 8 workers, 3 waves.>
+<Standard: one wave of readers, one review. Deep: a second wave aimed at gaps, and a second red-teamer.>
