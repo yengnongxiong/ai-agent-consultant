@@ -1,115 +1,93 @@
 # Why it's built this way
 
-This page explains the thinking behind the agent: why it is folders and Markdown, and why each
-rule in [`AGENTS.md`](../AGENTS.md) exists.
-
 ## 1. The host already is the agent runtime
 
-An agent is a model, a loop that lets it act, tools, and context. Claude Code and Codex already
-ship the first three: a strong model, a well-tested agent loop, file and shell tools, web access,
-subagents that run in parallel, and a permission system. Writing that again in Python means
-maintaining a weaker copy of what the host does better.
+An agent is a model, a loop that lets it act, tools and context. Claude Code and Codex ship the
+first three: a strong model, a tested loop, file and shell tools, parallel subagents and
+permissions. Rebuilding that in Python means maintaining a weaker copy of it.
 
-What the host *doesn't* know is how to work a particular kind of problem well, and what it learned
-last time. Both of those are text. So this agent is text: a folder of Markdown files the host reads.
+What the host doesn't have is a **method** for a particular job and a **memory** of what happened
+last time. Both are text, so this agent is text: a folder of Markdown the host reads. Nothing to
+install, no API keys, nothing to upgrade. It's portable across hosts, readable by the strategists
+who use it, and every change to its behavior is a reviewable line in git.
 
-That buys several things:
+## 2. A specialist, not a generalist
 
-| Property | Why it matters |
+An early version of this repo was a general problem solver: strategy, coding, research, decisions.
+In a pilot, both it and plain Claude Code scored 100 out of 100 on a coding case. A general method
+adds little where the model is already good on its own.
+
+Strategy risk is different. The failure isn't a lack of intelligence but a lack of *coverage*: the
+clause in a customer contract, the hiring freeze in another team's review, the trial that ran in
+the wrong season. Catching those takes a method built for that job:
+
+| Method file | What it encodes |
 |---|---|
-| **No runtime to maintain** | Nothing to install, no API keys, no dependency upgrades. The host's improvements arrive for free. |
-| **Portable** | The same files run on Claude Code and Codex, and on any host that reads skills and can spawn subagents. |
-| **Readable by anyone** | A strategist can read and edit the strategy playbook. No code review needed to change how the agent thinks. |
-| **Diffable** | Every behavior change is a visible line in git, so it can be reviewed and reverted. |
-| **Measurable** | Because behavior lives in files, you can change one file, rerun the evals, and see the effect. |
+| [`bets.md`](../method/bets.md) | The twelve places plans hide their bets, and how to state each one so it could be proven false |
+| [`scoring.md`](../method/scoring.md) | Anchored 1–5 scales for impact and evidence, four lenses, and `risk = impact × (6 − evidence)` |
+| [`cross-checking.md`](../method/cross-checking.md) | Check every commitment in the plan against every constraint elsewhere |
+| [`numbers.md`](../method/numbers.md) | Rebuild the bridge; work out who can actually change on the plan's date; break-even, rated-vs-actual, full cost |
+| [`evidence.md`](../method/evidence.md) | An evidence ladder, and the questions that expose a weak trial or a vendor claim |
+| [`tests.md`](../method/tests.md) | Cheapest test that could prove a bet false, with go/kill lines set in advance |
+| [`verdict.md`](../method/verdict.md) | Deal-breakers first, then risk, then the recomputed prize, then reversibility |
 
-The idea comes from a view shared by engineers who build coding agents: the strongest agents are a
-capable model given a well-organized folder of instructions, skills and context, not a framework.
+## 3. One reader per document, one per lens
 
-## 2. Folders are the interfaces
+Long, multi-document inputs dilute attention: the single pass reads the main plan closely and
+skims the rest. So the main agent sends a **bet-finder** to every document and three readers
+across all of them: a **cross-checker** for conflicts and deal-breakers, a **numbers-checker** that
+recomputes every figure, and an **evidence-auditor** that judges what each survey, trial and
+vendor figure can carry. They run in parallel, each in its own folder.
 
-Each file in [`templates/`](../templates/) is a contract between two agents. The main agent writes
-`TASK.md`; a worker reads it and writes `FINDINGS.md`; the reviewers read the draft and write
-`RED-TEAM.md` and `VERIFY.md`.
+That folder rule does four jobs: parallel work never collides, every claim traces back to a
+reader's file and from there to a quote, a crashed session resumes from disk, and a wrong answer
+shows where it went wrong.
 
-Every worker owns exactly one folder and writes nowhere else. That one rule gives:
+## 4. Checks with no stake in the answer
 
-- **Safe parallelism without locks.** Two workers can never overwrite each other.
-- **An audit trail.** Every claim in the answer traces to a worker's file and from there to a quote,
-  a line of code or a command's output.
-- **Resumability.** A crashed or compacted session restarts from the case folder alone.
-- **Debuggability.** When an answer is wrong, the folder shows where: a branch nobody planned, a
-  finding lost in synthesis, a receipt the verifier missed.
+A context that wrote a draft is poor at catching its own mistakes. So the draft goes to two fresh
+contexts at once: a **verifier** that opens every cited source and recomputes every number, and a
+**red team** that plays the skeptical board member and runs a pre-mortem. The main agent must fix
+what they find or say why not.
 
-## 3. Context is the scarce resource
+## 5. Context is the scarce resource
 
-A long agent run fails when the main context fills with detail. So:
+Only `AGENTS.md` (about 130 lines) is always loaded. A skill loads when invoked, a role only
+inside its subagent, a method file only where it's needed. Readers reply in three lines; their
+detail stays on disk for the main agent to read selectively.
 
-- **Progressive disclosure.** Only `AGENTS.md` (about 100 lines) is always loaded. A skill loads
-  when it's invoked, a playbook only for its problem type, a role only inside its subagent.
-- **Three-line returns.** Workers reply with verdict, confidence and one sentence. Their detail
-  stays on disk, where the main agent reads only what it needs.
-- **Excerpts, not libraries.** The main agent pastes the relevant part of a playbook into each
-  `TASK.md`, so workers don't load knowledge they won't use.
+## 6. The work continues after the answer
 
-## 4. Hypothesis first, then try to kill it
+A stress-test ends with tests, so the agent keeps a **bet register**: every ranked bet, its test
+and its result, across cases and months. The `track` skill records a result, moves the bets it
+affects, and revisits the verdict. Over time the register becomes the organization's own evidence:
+how often its survey intent turned into purchases, which teams' timelines held.
 
-The loop borrows from how strong consultants work: answer first, then structure the work to test
-the answer. The main agent writes its best guess before gathering evidence, splits the question
-into branches that cover it without overlapping, and gives each branch **kill evidence**: what the
-worker would find if the guess were wrong. Workers look for that first.
+## 7. Built to stay strong as models get stronger
 
-This counters the most common failure of language models on open problems: finding the first
-plausible answer and decorating it with support.
+A framework that compensates for a weak model becomes a ceiling on a strong one. This agent is
+designed so its value doesn't shrink as the model improves:
 
-## 5. Receipts, and a separate checker
+| Principle | How it shows up |
+|---|---|
+| **Standards, not scripts** | `AGENTS.md` opens with the bar a finished answer must meet. The skills' steps are defaults; a better model may compress them as long as it meets the bar. |
+| **Value that isn't intelligence** | Independent checks in fresh contexts, a dedicated reader for every document, the user's organizational memory, a register that tracks results over months, receipts an executive can audit. A smarter model needs all of these just as much. |
+| **No pinned model** | Every role inherits the host's model, so each upgrade arrives automatically. |
+| **A benchmark that moves** | When plain Claude Code starts acing a case, the case is too easy to measure anything: `make-case` writes harder ones. |
+| **Cut what stops paying** | The benchmark measures the agent against the plain model on the same cases. A step that stops improving the score gets removed. |
 
-Models fabricate quotes and miscopy numbers, and they're bad at catching their own mistakes in
-the same context that made them. So every claim carries a receipt (an exact quote, a `file:line`,
-a command and its output, or a dated URL), and a **verifier** with a fresh context opens each
-source and checks it.
+## 8. Measure, don't guess
 
-The first version of this project did that check in Python, which is stricter. Moving to Markdown
-traded that strictness for generality: the verifier can check code, numbers and web sources, not
-only quotes. The trade is measured, not assumed: the rubric penalizes every fabricated quote or
-misstated number in the final answer.
-
-## 6. A red team with no stake in the answer
-
-Asking the context that wrote a draft to critique it produces mild edits. A separate red-team
-agent, told to argue the strongest case against the draft and run a pre-mortem, finds different
-problems: the skipped option, the constraint in the appendix, the claim carrying the most weight
-on the least support.
-
-## 7. Right-size everything
-
-Subagents cost tokens and time. The first rule is to answer quick questions directly, and the loop
-lets the main agent work a small problem's branches itself. In a pilot run on a 20-line billing
-module, the agent did exactly that: it worked the branches inline and spent its subagents on review.
-
-## 8. Memory that stays useful
-
-Memory is one Markdown file per project, read at the start of every run, capped at about 150 lines.
-It holds three kinds of entry: the user's preferences, stable context, and general lessons. The
-rules keep it from rotting. Lessons must transfer to other problems, a new entry replaces any old
-one it contradicts, the user's corrections outrank everything, and nothing secret or
-answer-key-derived is saved. Lessons that keep proving useful get promoted into a playbook by a
-maintainer, where they become part of the reviewed, versioned agent.
-
-## 9. Evals make it engineering, not vibes
-
-A prompt change that "feels better" often isn't. The [evaluation environment](../evals/README.md)
-turns the agent into something you can measure: cases with planted answers and traps, a grader that
-must quote the answer for every point, and a train/test split so the learning loop can't simply
-memorize. The [benchmark](../evals/results.md) compares the agent with plain Claude Code on the same
-model, isolated and graded blind.
+The [evaluation environment](../evals/README.md) turns prompt changes into numbers: fictional cases
+with planted bets, conflicts and traps, a grader that must quote the answer for every point, and a
+train/test split so lessons in memory can't simply memorize answers. The
+[benchmark](../evals/results.md) runs the agent and plain Claude Code on the same model, isolated
+and graded blind.
 
 ## Trade-offs
 
-- **Cost and time.** The full loop uses several times the tokens of a single pass. The benchmark
-  reports both, so you can judge whether the gain is worth it for your problem.
-- **Model-checked receipts.** A verifier agent is less strict than code. The rubric's fabrication
+- **Cost and time.** The full loop costs several times a single pass. The results report both.
+- **Model-checked receipts.** A verifier agent is less strict than code; the rubric's fabrication
   check measures how often that matters.
-- **Instructions, not enforcement.** "Write only in your folder" and "never open `KEY.md`" are
-  rules the model follows, not sandboxes. The benchmark removes the keys from the agent's copy
-  entirely, so its scores don't depend on the agent obeying.
+- **Instructions, not sandboxes.** Folder rules are followed by the model, not enforced. The
+  benchmark removes answer keys from the agent's copy entirely, so its scores don't depend on it.
