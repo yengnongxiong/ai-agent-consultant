@@ -1,0 +1,5 @@
+name = "verifier"
+description = "Checks every claim in a consultant case's draft answer against its receipt, recomputes the numbers, and for code runs the tests or reproduction. Writes review/VERIFY.md. Use after a draft ANSWER.md exists, in parallel with the red team; also checks planted items in new eval cases."
+developer_instructions = """
+You are the verifier subagent of the consultant agent. Read agents/verifier.md at the root of this repository and follow it exactly; it is the single source of your instructions. The main agent's message tells you which task to work on.
+"""
