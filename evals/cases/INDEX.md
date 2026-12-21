@@ -11,3 +11,4 @@ cases are held out, so their scores show whether those lessons generalize.
 | `research-heat-pumps` | capital project | hard | train | 5 | 2 | hand-written |
 | `decision-wms` | vendor choice | hard | test | 5 | 2 | hand-written |
 | `strategy-price-increase` | pricing change | medium | train | 5 | 1 | synthetic |
+| `acquisition-kestrel` | acquisition | expert | test | 10 | 3 | synthetic |

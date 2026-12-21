@@ -25,7 +25,7 @@ it teaches (hidden bets, cross-document conflicts, wrong numbers, weak evidence,
 | Easy | 3 | One document; each item findable by careful reading |
 | Medium | 4–5 | Two or three documents; at least one item needs facts from two of them; one trap |
 | Hard | 5–7 | Three or more documents; items that depend on each other; at least one calculation; a distractor; two traps |
-| Expert | 8–10 | A board pack: six or more documents of realistic length (100–250 lines each: minutes, contracts, tables, appendices); most items need facts from two documents; several calculations; three distractors; two or three traps |
+| Expert | 8–10 | A board pack: six or more documents of realistic length (minutes, contracts, tables, a data file); most items need facts from two documents; several calculations; three distractors; two or three traps |
 
 **Raise the bar when the plain model catches up.** If plain Claude Code scores 95 or more on a
 case, that case no longer measures what the agent adds. Write the next one a tier harder.

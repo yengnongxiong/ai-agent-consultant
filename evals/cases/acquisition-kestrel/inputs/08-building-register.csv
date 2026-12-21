@@ -1,0 +1,152 @@
+building_id,account,units,controller,contract_form,annual_fee_usd,contract_end
+B001,Greyfriars Residences,15,MX-4,K-1,48580,2029-06-30
+B002,Greyfriars Residences,16,MX-4,K-1,52520,2029-06-30
+B003,Harrow Point Owners Assoc.,10,Orbis 300,AR-7,32530,2027-12-31
+B004,Alder & Finch Properties,7,Relay,K-1,24490,2028-12-31
+B005,Quayside Residences LLC,20,MX-2,AR-7,66960,2027-12-31
+B006,Alder & Finch Properties,14,Relay,K-1,45940,2028-12-31
+B007,Copperfield Lofts,7,Relay,K-1,22000,2028-03-31
+B008,City of Eastmoor Housing,11,MX-2,PUB,33380,2028-06-30
+B009,Northgate Parking,7,MX-2,K-2,14900,2027-06-30
+B010,Millrace Condos,13,MX-2,K-1,42980,2027-09-30
+B011,Sutter Row Flats,4,Orbis 300,K-2,9200,2028-03-31
+B012,Greyfriars Residences,17,Relay,K-1,54370,2029-06-30
+B013,Alder & Finch Properties,12,Relay,K-1,40480,2028-12-31
+B014,Union Yard Partners,12,MX-2,K-1,37690,2028-12-31
+B015,Dunmore Centre LP,20,MX-4,AR-7,67980,2027-12-31
+B016,Tollgate Shops,7,MX-4,K-2,14170,2028-12-31
+B017,City of Eastmoor Housing,15,MX-4,PUB,42860,2028-06-30
+B018,Union Yard Partners,8,MX-4,K-1,27450,2028-12-31
+B019,Brightwater Hotels,15,MX-4,K-1,48650,2028-03-31
+B020,Harrow Point Owners Assoc.,17,Orbis 300,AR-7,56940,2027-12-31
+B021,Alder & Finch Properties,9,Orbis 300,K-1,30810,2028-12-31
+B022,City of Eastmoor Housing,7,MX-4,PUB,20720,2028-06-30
+B023,City of Eastmoor Housing,11,MX-4,PUB,30730,2028-06-30
+B024,Eastmoor School District,10,Orbis 300,PUB,30190,2028-06-30
+B025,Union Yard Partners,15,Orbis 300,K-1,49510,2028-12-31
+B026,Pellworth Towers LLC,35,Relay,AR-7,114620,2027-12-31
+B027,Rookery Senior Living,16,Orbis 300,K-1,52430,2029-06-30
+B028,Sutter Row Flats,7,Relay,K-2,15450,2028-03-31
+B029,Dockside Storage,11,MX-4,K-2,23330,2028-03-31
+B030,Penrose Retail,9,MX-2,K-2,19110,2028-03-31
+B031,Beacon Hill Offices,9,Relay,K-1,28120,2029-06-30
+B032,Larkin Warehouses,9,MX-2,K-2,19380,2027-06-30
+B033,Quayside Residences LLC,23,Relay,AR-7,77290,2027-12-31
+B034,Eastmoor School District,10,Orbis 300,PUB,29430,2028-06-30
+B035,Fennimore Apartments,6,Orbis 300,K-1,18390,2028-12-31
+B036,Larkin Warehouses,7,MX-4,K-2,14570,2027-06-30
+B037,Quayside Residences LLC,23,MX-4,AR-7,74790,2027-12-31
+B038,Copperfield Lofts,12,Orbis 300,K-1,38580,2028-03-31
+B039,Pellworth Towers LLC,30,MX-4,AR-7,99210,2027-12-31
+B040,Wexcombe Garages,18,MX-4,K-2,37430,2027-06-30
+B041,Castellan Offices,6,MX-4,K-1,18620,2029-06-30
+B042,Eastmoor School District,6,MX-4,PUB,16430,2028-06-30
+B043,Eastmoor School District,10,MX-4,PUB,30320,2028-06-30
+B044,Pellworth Towers LLC,22,Orbis 300,AR-7,77890,2027-12-31
+B045,Ironbridge Studios,33,Orbis 300,K-2,69000,2028-03-31
+B046,Quayside Residences LLC,18,Relay,AR-7,60040,2027-12-31
+B047,Eastmoor School District,10,MX-4,PUB,28020,2028-06-30
+B048,Fennimore Apartments,5,MX-4,K-1,17950,2028-12-31
+B049,Northgate Parking,7,Orbis 300,K-2,15540,2027-06-30
+B050,Ironbridge Studios,26,MX-2,K-2,55140,2028-03-31
+B051,Harrow Point Owners Assoc.,10,Relay,AR-7,33630,2027-12-31
+B052,Dunmore Centre LP,34,Orbis 300,AR-7,111290,2027-12-31
+B053,Fennimore Apartments,5,Relay,K-1,17440,2028-12-31
+B054,Eastmoor School District,10,Orbis 300,PUB,29040,2028-06-30
+B055,Castellan Offices,4,MX-4,K-1,13610,2029-06-30
+B056,Castellan Offices,4,MX-2,K-1,12780,2029-06-30
+B057,Penrose Retail,9,Relay,K-2,18550,2028-03-31
+B058,Wexcombe Garages,11,Orbis 300,K-2,22800,2027-06-30
+B059,Northgate Parking,6,MX-4,K-2,11980,2027-06-30
+B060,Beacon Hill Offices,10,MX-2,K-1,32700,2029-06-30
+B061,City of Eastmoor Housing,8,MX-4,PUB,24050,2028-06-30
+B062,Greyfriars Residences,16,Orbis 300,K-1,52650,2029-06-30
+B063,Osprey Logistics Park,14,MX-4,K-1,46030,2027-09-30
+B064,City of Eastmoor Housing,13,Orbis 300,PUB,37940,2028-06-30
+B065,Sutter Row Flats,8,MX-4,K-2,16780,2028-03-31
+B066,Vantage Medical Plaza,12,MX-4,K-1,39490,2028-03-31
+B067,Wexcombe Garages,15,MX-4,K-2,31290,2027-06-30
+B068,Harrow Point Owners Assoc.,18,MX-4,AR-7,58350,2027-12-31
+B069,Tollgate Shops,8,MX-4,K-2,17500,2028-12-31
+B070,Quayside Residences LLC,21,MX-4,AR-7,71250,2027-12-31
+B071,Dockside Storage,15,Relay,K-2,31650,2028-03-31
+B072,Alder & Finch Properties,14,Orbis 300,K-1,45350,2028-12-31
+B073,Northgate Parking,12,MX-4,K-2,24450,2027-06-30
+B074,Millrace Condos,11,MX-4,K-1,35240,2027-09-30
+B075,Dunmore Centre LP,20,MX-4,AR-7,68370,2027-12-31
+B076,Castellan Offices,4,Orbis 300,K-1,12700,2029-06-30
+B077,Marlowe Clinic Group,19,Relay,K-1,60620,2029-06-30
+B078,Larkin Warehouses,13,MX-4,K-2,26980,2027-06-30
+B079,Penrose Retail,14,MX-4,K-2,30240,2028-03-31
+B080,Copperfield Lofts,7,Relay,K-1,21400,2028-03-31
+B081,Castellan Offices,5,Orbis 300,K-1,16150,2029-06-30
+B082,Beacon Hill Offices,10,Orbis 300,K-1,34050,2029-06-30
+B083,Millrace Condos,15,Relay,K-1,47960,2027-09-30
+B084,Fennimore Apartments,8,MX-4,K-1,25910,2028-12-31
+B085,Beacon Hill Offices,15,MX-2,K-1,49480,2029-06-30
+B086,Copperfield Lofts,7,Orbis 300,K-1,21660,2028-03-31
+B087,Pellworth Towers LLC,27,Orbis 300,AR-7,89760,2027-12-31
+B088,Tern Harbour Condos,22,MX-4,K-1,72750,2028-12-31
+B089,Pellworth Towers LLC,23,Orbis 300,AR-7,78090,2027-12-31
+B090,Osprey Logistics Park,13,Relay,K-1,43100,2027-09-30
+B091,Millrace Condos,13,MX-2,K-1,41340,2027-09-30
+B092,Northgate Parking,5,MX-4,K-2,11230,2027-06-30
+B093,City of Eastmoor Housing,10,Relay,PUB,28230,2028-06-30
+B094,Millrace Condos,12,MX-4,K-1,37860,2027-09-30
+B095,Sutter Row Flats,8,Relay,K-2,16090,2028-03-31
+B096,Union Yard Partners,14,Relay,K-1,46910,2028-12-31
+B097,Union Yard Partners,14,Orbis 300,K-1,46330,2028-12-31
+B098,Vantage Medical Plaza,13,Relay,K-1,43770,2028-03-31
+B099,Linden Court LLC,21,Orbis 300,AR-7,69500,2027-12-31
+B100,City of Eastmoor Housing,11,MX-4,PUB,31070,2028-06-30
+B101,Tollgate Shops,5,MX-4,K-2,11080,2028-12-31
+B102,Eastmoor School District,7,MX-2,PUB,19060,2028-06-30
+B103,Fennimore Apartments,6,MX-4,K-1,20100,2028-12-31
+B104,Fennimore Apartments,5,MX-4,K-1,15530,2028-12-31
+B105,Marlowe Clinic Group,14,Orbis 300,K-1,45840,2029-06-30
+B106,Pellworth Towers LLC,28,Relay,AR-7,91480,2027-12-31
+B107,Brightwater Hotels,11,MX-4,K-1,34400,2028-03-31
+B108,Eastmoor School District,7,MX-4,PUB,21840,2028-06-30
+B109,Eastmoor School District,10,Orbis 300,PUB,27780,2028-06-30
+B110,Tern Harbour Condos,17,Orbis 300,K-1,55980,2028-12-31
+B111,Sable Street Offices,12,Orbis 300,K-1,38630,2029-06-30
+B112,Osprey Logistics Park,12,MX-4,K-1,37700,2027-09-30
+B113,Eastmoor School District,6,MX-4,PUB,17870,2028-06-30
+B114,Brightwater Hotels,13,MX-4,K-1,43180,2028-03-31
+B115,Rookery Senior Living,17,MX-4,K-1,54760,2029-06-30
+B116,City of Eastmoor Housing,13,Relay,PUB,38060,2028-06-30
+B117,Rookery Senior Living,20,Orbis 300,K-1,64230,2029-06-30
+B118,Sable Street Offices,19,MX-2,K-1,61440,2029-06-30
+B119,Linden Court LLC,21,MX-4,AR-7,68390,2027-12-31
+B120,Eastmoor School District,12,MX-2,PUB,34020,2028-06-30
+B121,Union Yard Partners,11,MX-2,K-1,35710,2028-12-31
+B122,Marlowe Clinic Group,15,Orbis 300,K-1,49810,2029-06-30
+B123,Castellan Offices,6,MX-2,K-1,19990,2029-06-30
+B124,Pellworth Towers LLC,19,Relay,AR-7,63100,2027-12-31
+B125,Quayside Residences LLC,24,MX-4,AR-7,80230,2027-12-31
+B126,Dockside Storage,21,Relay,K-2,43350,2028-03-31
+B127,Copperfield Lofts,8,MX-2,K-1,27060,2028-03-31
+B128,Eastmoor School District,12,Relay,PUB,35380,2028-06-30
+B129,Castellan Offices,5,MX-2,K-1,17360,2029-06-30
+B130,Eastmoor School District,11,Orbis 300,PUB,33500,2028-06-30
+B131,Millrace Condos,11,MX-4,K-1,37310,2027-09-30
+B132,Linden Court LLC,12,MX-4,AR-7,41520,2027-12-31
+B133,Marlowe Clinic Group,19,Orbis 300,K-1,63370,2029-06-30
+B134,Beacon Hill Offices,9,Orbis 300,K-1,29630,2029-06-30
+B135,Wexcombe Garages,9,MX-4,K-2,18600,2027-06-30
+B136,Dunmore Centre LP,21,MX-4,AR-7,69310,2027-12-31
+B137,Rookery Senior Living,21,Relay,K-1,69370,2029-06-30
+B138,Beacon Hill Offices,15,Orbis 300,K-1,49320,2029-06-30
+B139,Larkin Warehouses,7,MX-4,K-2,13900,2027-06-30
+B140,Larkin Warehouses,12,MX-4,K-2,24910,2027-06-30
+B141,Pellworth Towers LLC,20,Orbis 300,AR-7,67560,2027-12-31
+B142,Sable Street Offices,24,Relay,K-1,77090,2029-06-30
+B143,Vantage Medical Plaza,13,MX-4,K-1,43410,2028-03-31
+B144,Tern Harbour Condos,13,MX-2,K-1,43270,2028-12-31
+B145,Alder & Finch Properties,11,Orbis 300,K-1,35120,2028-12-31
+B146,Copperfield Lofts,9,MX-4,K-1,28810,2028-03-31
+B147,Copperfield Lofts,9,MX-4,K-1,30470,2028-03-31
+B148,Tollgate Shops,7,MX-4,K-2,15040,2028-12-31
+B149,Eastmoor School District,6,MX-4,PUB,17900,2028-06-30
+B150,Harrow Point Owners Assoc.,18,MX-4,AR-7,63740,2027-12-31
+B151,Vantage Medical Plaza,9,Relay,K-1,28990,2028-03-31
