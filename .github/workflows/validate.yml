@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to commit SHAs so a hijacked tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plugin manifests are valid JSON
+        run: for f in .claude-plugin/*.json .codex-plugin/*.json .agents/plugins/*.json; do jq empty "$f"; done
+      - name: Every skill and subagent declares a name and description
+        run: |
+          for f in skills/*/SKILL.md agents/*.md; do
+            grep -q '^name: ' "$f" && grep -q '^description: ' "$f" || { echo "missing frontmatter: $f"; exit 1; }
+          done
+      - name: Every eval case has a prompt, inputs and a key
+        run: |
+          for d in evals/cases/*/; do
+            test -f "$d/PROMPT.md" && test -f "$d/KEY.md" && test -d "$d/inputs" || { echo "incomplete case: $d"; exit 1; }
+          done

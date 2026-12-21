@@ -23,8 +23,9 @@ node_modules/
 dist/
 build/
 
-# Python
+# Python (scratch work only)
 __pycache__/
-*.py[cod]
 .venv/
-venv/
+
+# Agent runtime: cases, memory and eval runs
+.consultant/
