@@ -1,22 +1,22 @@
 ---
 name: make-case
-description: Generate a new eval case for the consultant agent. Writes a realistic fictional problem with planted findings, traps and a hidden answer key, then has an independent verifier check it. Use to grow or diversify the eval dataset, or to test a new playbook.
-argument-hint: "<strategy | coding | research | decision | other> <easy | medium | hard> [topic]"
+description: Generate a new eval case for the strategy-risk consultant. Writes a realistic fictional plan with supporting documents, plants bets, conflicts and number errors with a hidden answer key, then has an independent verifier check it. Use to grow or diversify the eval dataset.
+argument-hint: "<easy | medium | hard> [kind of plan, e.g. pricing change, market entry, acquisition, vendor choice]"
 ---
 
 # Make-case: the synthetic data pipeline
 
-`ROOT` and `WORK` are as defined in the solve skill. **Arguments:** $ARGUMENTS.
+`ROOT` and `WORK` are as defined in the stress-test skill. **Arguments:** $ARGUMENTS.
 
-A good case is a realistic request where the right answer depends on things a careless solver
-would miss, and where "found it" is checkable. Write the answer key first, then hide it in the
+A good case is a realistic decision about a plan, where the right answer depends on things a careless
+reader would miss, and where "found it" is checkable. Write the answer key first, then hide it in the
 material.
 
 ## 1. Study the format
 
-Read `ROOT/evals/README.md`, `ROOT/evals/rubric.md`, `ROOT/evals/cases/INDEX.md` and one existing
-case of the same type (its `PROMPT.md`, `inputs/` and `KEY.md`). Read the matching playbook: plants
-should test the habits it teaches.
+Read `ROOT/evals/README.md`, `ROOT/evals/rubric.md`, `ROOT/evals/cases/INDEX.md` and two existing
+cases (their `PROMPT.md`, `inputs/` and `KEY.md`). Read `ROOT/method/`: plants should test the habits
+it teaches (hidden bets, cross-document conflicts, wrong numbers, weak evidence, deal-breakers).
 
 ## 2. Choose the spec
 
@@ -29,7 +29,9 @@ should test the habits it teaches.
 - **Split:** `train` by default. Make every fourth case `test`, so the held-out set keeps up.
 - **Setting:** fictional, always. Invent company, product and people names, and say in each input
   that it is fictional. Never use real companies, people or products, and never real personal data.
-- **ID:** `<type>-<short-topic>`, not already in the index.
+- **Kind:** vary it. Growth plans, pricing changes, market entry, acquisitions, vendor and
+  build-versus-buy choices, capital projects, reorganizations, launches, fundraising plans.
+- **ID:** `<kind>-<short-topic>`, not already in the index.
 
 ## 3. Write `KEY.md` first
 

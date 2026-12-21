@@ -8,7 +8,7 @@ reads next time.
 ```mermaid
 flowchart LR
     subgraph Episode
-        C["Case<br/>PROMPT.md + inputs/"] --> A["Agent<br/>(the solve loop)"]
+        C["Case<br/>PROMPT.md + inputs/"] --> A["Agent<br/>(stress-test)"]
         A --> ANS["ANSWER.md<br/>+ every work file"]
         ANS --> G["Grader<br/>KEY.md + rubric"]
         G --> R["SCORE.md<br/>reward 0–100"]
@@ -23,8 +23,8 @@ flowchart LR
 | Term | Here it means |
 |---|---|
 | **Case** | `evals/cases/<id>/`: `PROMPT.md` (the request), `inputs/` (the material), `KEY.md` (the hidden answer key) |
-| **Policy** | Everything that decides the agent's behavior: `AGENTS.md`, the skills, roles, playbooks and memory |
-| **Episode** | One solve of one case in its own run folder |
+| **Policy** | Everything that decides the agent's behavior: `AGENTS.md`, the skills, roles, method and memory |
+| **Episode** | One stress-test of one case in its own run folder |
 | **Reward** | The grader's score from 0 to 100, from `rubric.md`: planted items found, minus traps and fabrications |
 | **Train / test** | Train cases may produce lessons. Test cases are held out, to show whether lessons transfer |
 
@@ -32,7 +32,7 @@ flowchart LR
 
 It is reinforcement in context, not in the model's weights. The reward changes the agent through
 its editable parts: lessons go into memory automatically, and a maintainer moves lessons that keep
-helping into the playbooks. The model itself doesn't change.
+helping into `method/`. The model itself doesn't change.
 
 The cases come in the shape a weight-training setup uses: a task, the files it acts on, a hidden
 reference answer and a scoring rule. So the same dataset could feed one.
@@ -50,7 +50,7 @@ memory for a clean baseline. Results go to `.consultant/evals/` in your project.
 
 ## Grow the dataset
 
-`/consultant:make-case research hard` (Claude Code) or `$make-case research hard` (Codex). The skill
+`/consultant:make-case hard acquisition` (Claude Code) or `$make-case hard acquisition` (Codex). The skill
 writes the answer key first, hides it in fictional material, and has an independent verifier check
 that every planted item is real, findable and not leaked by the prompt. Every fourth new case goes
 to the test split.
@@ -61,7 +61,7 @@ The published comparison in [`results.md`](results.md) is run outside the agent,
 gets an advantage:
 
 1. **Two conditions, same model.** *Agent*: Claude Code with this plugin, asked via
-   `/consultant:solve`. *Plain*: Claude Code with no plugin, given the identical request.
+   `/consultant:stress-test`. *Plain*: Claude Code with no plugin, given the identical request.
 2. **Isolation.** Every run starts in a fresh scratch folder holding only `PROMPT.md` and `inputs/`,
    with user settings, plugins and hooks switched off (`--setting-sources project`). The agent loads
    from a copy of this repo with `evals/cases/` removed, so no answer key is reachable.
@@ -76,7 +76,7 @@ The commands:
 
 ```bash
 # Agent condition (from a scratch folder holding PROMPT.md and inputs/)
-claude -p "/consultant:solve $(cat PROMPT.md)
+claude -p "/consultant:stress-test $(cat PROMPT.md)
 Eval mode: your case folder is the current directory. Write all case files, including ANSWER.md, here. Do not ask questions." \
   --plugin-dir <copy of this repo without evals/cases> \
   --setting-sources project --model sonnet --permission-mode acceptEdits \
