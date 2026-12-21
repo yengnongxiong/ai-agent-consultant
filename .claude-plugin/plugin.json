@@ -1,0 +1,20 @@
+{
+  "name": "consultant",
+  "version": "1.0.0",
+  "description": "A general problem-solving agent made of folders and Markdown. An orchestrator frames the problem, fans it out to parallel subagents, checks every claim, attacks its own answer, and learns from each run. Strategy, coding, research and decisions.",
+  "author": {
+    "name": "Yengnong Xiong"
+  },
+  "repository": "https://github.com/yengnongxiong/ai-agent-consultant",
+  "license": "MIT",
+  "keywords": [
+    "agent",
+    "orchestrator",
+    "subagents",
+    "problem-solving",
+    "strategy",
+    "coding",
+    "research",
+    "evals"
+  ]
+}

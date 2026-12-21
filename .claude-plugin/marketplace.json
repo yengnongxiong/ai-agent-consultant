@@ -1,0 +1,14 @@
+{
+  "name": "ai-agent-consultant",
+  "description": "A general problem-solving agent for Claude Code and Codex, built from folders and Markdown.",
+  "owner": {
+    "name": "Yengnong Xiong"
+  },
+  "plugins": [
+    {
+      "name": "consultant",
+      "source": "./",
+      "description": "A general problem-solving agent made of folders and Markdown. An orchestrator frames the problem, fans it out to parallel subagents, checks every claim, attacks its own answer, and learns from each run. Strategy, coding, research and decisions."
+    }
+  ]
+}
